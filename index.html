@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lane Tech Maps</title>
+<meta name="claude:search" content="Lane Tech Maps: a student-made map of Lane Tech College Prep in Chicago. Get step-by-step directions between rooms, stairs, doors and places using stair letters, find the nearest boys or girls restroom, or explore every floor on a pan-and-zoom map with boxed room numbers, descriptions and links. Official Lane green and gold. Works on phones.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500&display=swap">
+<style>
+:root{--bg:#fff;--soft:#eef4ea;--garden:#d7e8cc;--ink:#124218;--mute:#476a4c;--line:#cddbc8;--hall:#dfe8da;--gold:#f0b323;--sp:#fbe7a6;--stair:#124218;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b2a10;--soft:#0f3315;--garden:#1b4a22;--ink:#f1f7ec;--mute:#a7c6ab;--line:#24502b;--hall:#1a4421;--gold:#f5c04a;--sp:#5b4a12;--stair:#2f8f3c}}
+:root[data-theme="dark"]{--bg:#0b2a10;--soft:#0f3315;--garden:#1b4a22;--ink:#f1f7ec;--mute:#a7c6ab;--line:#24502b;--hall:#1a4421;--gold:#f5c04a;--sp:#5b4a12;--stair:#2f8f3c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+.hero{min-height:100dvh;background:#124218;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:28px 22px;position:relative;overflow:hidden}
+.hero .wm{position:absolute;inset:0;width:100%;height:100%;opacity:.22}
+.hero>*:not(.wm){position:relative;max-width:560px}
+.hero h1{font:700 clamp(2.4rem,11vw,4.6rem)/1 "Barlow Condensed","Arial Narrow",sans-serif;margin:0 0 14px;border-bottom:6px solid #f0b323;padding-bottom:10px;display:inline-flex;align-items:center;gap:.25em;white-space:nowrap}.hero h1 .logo{height:1.1em;width:auto;flex:none}
+.hero p{font-size:1.15rem;margin:0 0 28px;color:#e4efe0}
+.hero .ft{font-size:.9rem;margin:18px 0 0;color:#cfe3cc}.hero .ft a{color:#f0b323}
+.btn{display:block;text-decoration:none;font:700 1.6rem "Barlow Condensed","Arial Narrow",sans-serif;padding:16px 20px;border-radius:10px;margin-bottom:12px;background:#f0b323;color:#124218;border:3px solid #f0b323}
+.btn small{display:block;font:400 .95rem Barlow,sans-serif;opacity:.85}
+.btn.alt{background:transparent;color:#fff;border-color:#fff}
+.bar{background:#124218;color:#fff;display:flex;align-items:center;gap:14px;padding:10px 14px;border-bottom:4px solid #f0b323}
+.bar a{color:#fff;text-decoration:none;font-weight:500;padding:6px 0}.bar h2{font:700 1.5rem "Barlow Condensed","Arial Narrow",sans-serif;margin:0}
+#dir{background:#124218;min-height:100dvh}
+main{max-width:820px;margin:0 auto;padding:14px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+label{display:block;font-weight:500;margin-bottom:4px}
+input[type=text]{width:100%;font:inherit;padding:11px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{font:700 1.05rem "Barlow Condensed","Arial Narrow",sans-serif;border:2px solid #124218;border-radius:8px;padding:9px 18px;min-height:42px;background:#124218;color:#fff;cursor:pointer}
+@media (prefers-color-scheme:dark){button{border-color:#2f8f3c;background:#2f8f3c}}
+button.alt,.chips button{background:transparent;color:var(--ink);border-color:var(--line)}
+.chips{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}.chips button{padding:5px 12px;font-size:1rem;min-height:38px}
+.chips button.on{background:var(--gold);border-color:var(--gold);color:#124218}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.fl{position:relative}.fld{position:relative;margin-bottom:10px}.fld input{padding-right:56px}
+.swap{position:absolute;right:8px;top:calc(50% - 5px);transform:translateY(-50%);z-index:3;width:40px;height:40px;padding:0;font-size:1.3rem;background:var(--bg);color:var(--ink);border-color:var(--line)}
+.sg{position:absolute;left:0;right:0;top:100%;z-index:30;list-style:none;margin:3px 0 0;padding:4px;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.22)}
+.sg li{display:flex;gap:10px;align-items:center;padding:10px 8px;border-radius:6px;cursor:pointer;margin:0}
+.sg li:hover,.sg li.on{background:var(--soft)}.sg small{color:var(--mute);margin-left:auto;font-size:.8rem}
+.mb{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;background:var(--soft);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.mb svg{width:100%;height:100%;display:block}
+#dmw{height:58vh}
+.zb{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}.zb button{width:42px;height:42px;padding:0;font-size:1.3rem;background:var(--bg);color:var(--ink);border-color:var(--line)}
+.lgd{margin-top:6px}svg.lg{width:100%;height:auto;display:block}svg.lg text{stroke:none;fill:var(--mute);font-size:2.1px}
+#exp{height:100dvh;display:flex;flex-direction:column}#exp .ctl{padding:8px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#exp .ctl .fld{flex:1;min-width:170px;margin:0}#exp .ctl .fld input{padding-right:10px}#exp .chips{margin:0}
+#emw{flex:1;min-height:0;border-radius:0;border-width:1px 0 0}
+#exp .lgd{padding:4px 12px 6px;margin:0}
+#ecard{position:absolute;left:10px;bottom:10px;right:64px;max-width:410px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 4px 18px rgba(0,0,0,.22);max-height:55%;overflow:auto}
+#ecard .it{font:700 1.35rem "Barlow Condensed","Arial Narrow",sans-serif}#ecard p{margin:6px 0}#ecard a{color:var(--ink);font-weight:600;display:inline-block;margin:0 14px 4px 0;padding:4px 0}
+ol{padding-left:22px;margin:8px 0 0}ol li{margin:8px 0;cursor:pointer}ol li .ft{display:inline-block;background:var(--gold);color:#124218;font-weight:700;font-size:.75rem;border-radius:4px;padding:0 6px;margin-right:6px}
+.note{font-size:.85rem;color:var(--mute)}.warn{color:#b3361c}@media (prefers-color-scheme:dark){.warn{color:#ff9a85}}
+#dir main>.note{color:#cfe3cc}#dir main>.note.warn{color:#ffd0c4;font-size:1rem;font-weight:500}
+.big{font:700 1.5rem "Barlow Condensed","Arial Narrow",sans-serif;margin:0 0 4px}
+svg text{fill:var(--mute);font:600 1.9px "Barlow Condensed","Arial Narrow",sans-serif;pointer-events:none;paint-order:stroke;stroke:var(--soft);stroke-width:.5px;stroke-linejoin:round}
+.hl{stroke:var(--hall);stroke-width:2.4;stroke-linecap:butt}.ex{stroke:var(--mute);stroke-width:.35;stroke-dasharray:.8 .8;fill:none}
+.rc{stroke:#124218;stroke-width:2.4;stroke-linecap:round}.ry{stroke:var(--gold);stroke-width:1.3;stroke-linecap:round}
+.ar{fill:var(--bg);stroke:var(--ink);stroke-opacity:.55;stroke-width:.25}.ar.gd{fill:var(--garden);stroke-opacity:.2}
+.rm{fill:var(--bg);stroke:var(--ink);stroke-opacity:.7;stroke-width:.22}.rm.sp{fill:var(--sp)}
+svg text.al{fill:var(--ink);text-anchor:middle;stroke:none;font-weight:700}
+svg text.rl{fill:var(--ink);text-anchor:middle;stroke:none;font-weight:600}svg text.rl.b{font-weight:700;text-decoration:underline}
+g[data-k],.hit{cursor:pointer}.hit{fill:transparent;pointer-events:all}
+.st{fill:var(--stair)}.dr{fill:var(--gold);stroke:#124218;stroke-width:.2}.el{fill:var(--bg);stroke:var(--ink);stroke-width:.25}
+svg text.nl,svg text.dl,svg text.pt{stroke:none;text-anchor:middle}
+svg text.nl{fill:#fff;font-size:1.8px;font-weight:700}svg text.dl{fill:#124218;font-size:1.7px;font-weight:700}
+.pn{fill:var(--gold);stroke:#124218;stroke-width:.4}
+svg text.to{fill:#124218;font-size:2.2px;font-weight:700;stroke:none}
+@media (max-width:640px){main{padding:10px}.card{padding:12px}#dmw{height:52vh}
+.chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}.chips button{flex:none;white-space:nowrap}
+#exp .ctl{padding:8px}#exp .ctl .fld{flex:1 1 100%}
+#ecard{left:0;right:0;bottom:0;max-width:none;border-radius:14px 14px 0 0;max-height:44%;padding:12px 14px 16px}
+.zb{top:8px;right:8px}}
+</style></head><body>
+<section class="hero" id="home"><svg class="wm" id="wm" viewBox="-2 2 104 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<h1><svg class="logo" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 31C12 31 2 19.5 2 12a10 10 0 0 1 20 0c0 7.500-10 19-10 19z" fill="#f0b323"/><circle cx="12" cy="12" r="4.200" fill="#124218"/></svg><span>Lane Tech Maps</span></h1>
+<a class="btn" href="#directions">Get directions<small>From any room, stair, or door to any other</small></a>
+<a class="btn alt" href="#explore">Explore Lane<small>Pan and zoom every floor, tap marked locations for info</small></a>
+<p class="ft">Passing periods are 5 minutes. <a href="https://lanetech.org/about/bell-schedule/" target="_blank" rel="noopener">See the bell schedule</a></p></section>
+
+<section id="dir" hidden><div class="bar"><a href="#">← Home</a><h2>Directions</h2></div><main>
+<div class="card"><div class="fl">
+<div class="fld"><label for="a">From</label><input id="a" type="text" placeholder="e.g. 1 P, 2 H or 310" autocomplete="off" autocapitalize="off"><ul class="sg" id="sg-a" hidden></ul></div>
+<div class="fld"><label for="b">To</label><input id="b" type="text" placeholder="e.g. 148, Library or Restroom" autocomplete="off" autocapitalize="off"><ul class="sg" id="sg-b" hidden></ul></div>
+<button class="swap" id="sw" aria-label="Swap start and destination">⇅</button></div>
+<div class="chips" id="qc" aria-label="Quick picks"></div>
+<div class="chips" id="md" aria-label="Route type"><button data-m="st" class="on">Stairs</button><button data-m="el">Elevator only</button></div>
+<div class="row"><button id="go">Find route</button></div>
+<p class="note" style="margin:10px 0 0">Type a room (310), a stair or door with its floor (1 P, 2 H), or a place (Library).</p></div>
+<p class="note warn" id="err" hidden></p>
+<div id="out" hidden><div class="card"><p class="big">Directions</p><ol id="st"></ol><div class="row" style="margin-top:12px"><button class="alt" id="cp">Copy link</button><span class="note" id="cpn"></span></div></div>
+<div class="card"><div class="chips" id="legs"></div><div class="mb" id="dmw"><svg id="dmap" viewBox="0 0 100 100" role="img" aria-label="Route map"></svg><div class="zb nopz"><button data-z="1" aria-label="Zoom in">+</button><button data-z="-1" aria-label="Zoom out">−</button><button data-z="0" aria-label="Reset view">⌂</button></div></div>
+<div class="lgd"></div><p class="note">Drag to move, pinch or double-tap to zoom. The round marker is your start and the pin is your destination.</p></div></div>
+<p class="note">First draft. Room boxes and hallway links are still being checked against the real building.</p></main></section>
+
+<section id="exp" hidden><div class="bar"><a href="#">← Home</a><h2>Explore Lane</h2></div>
+<div class="ctl"><div class="fld"><input id="es" type="text" placeholder="Search a room or place" autocomplete="off" autocapitalize="off" aria-label="Search"><ul class="sg" id="sg-es" hidden></ul></div><div class="chips" id="ech"></div></div>
+<div class="mb" id="emw"><svg id="emap" viewBox="0 0 100 100" role="img" aria-label="Floor map"></svg><div class="zb nopz"><button data-z="1" aria-label="Zoom in">+</button><button data-z="-1" aria-label="Zoom out">−</button><button data-z="0" aria-label="Reset view">⌂</button></div><div id="ecard" class="nopz" hidden></div></div><div class="lgd"></div></section>
+
+<script>
+const HL={N:{h:1,c:22,n:[['D',20],['C',41.6],['B',55.6],['ElvN',58.5],['A',80]]},
+W:{h:0,c:20,n:[['D',22],['F',34],['G',42],['ElvS',52.5],['H',55],['K',63],['J',88]]},
+Ea:{h:0,c:80,n:[['A',22],['P',34],['O',55],['L',64],['M',88]]},
+Mi:{h:1,c:55,n:[['H',20],['Z',49],['O',80]]},BE:{h:1,c:88,n:[['M',80],['N',96]]},
+Wi:{h:1,c:88,n:[['I',2],['J',20]]},
+Ex:{h:1,c:22,n:[['E',11.5],['D',20]],hide:1},Cv:{h:0,c:49,n:[['Z',55],['CF',72]],hide:1},Ch:{h:1,c:72,n:[['CF',49],['8',62]],hide:1}};
+const HN={N:'A–D',W:'D–J',Ea:'A–M',Mi:'H–O',BE:'M–N',Wi:'I–J',Ex:'locker',Cv:'lunchroom',Ch:'lunchroom'};
+const DISP={E:[11.5,3]};
+// hall side floor from~to ids   (side 0 = north/west, 1 = south/east)
+const GRP=`N 0 1 21.2~41 112 104
+N 0 1 42.5~54.5 Main_Office
+N 0 1 57~78.8 113
+N 1 1 25.5~41 110 106
+N 1 1 42.5~54.5 AP AP AP
+N 1 1 57~74.5 107 111
+N 0 2 21.2~41 212
+N 0 2 42.5~55 Library
+N 0 2 57~78.8 213 205
+N 1 2 25.5~41 210 206
+N 1 2 42.5~54.5 202
+N 1 2 57~74.5 207 211
+N 0 3 21.2~41 312 308 304
+N 0 3 57~78.8 305 309 313
+N 1 3 25.5~41 310 306
+N 1 3 42.5~54.5 302 303
+N 1 3 57~74.5 307 311
+N 0 4 42.5~54.5 400
+N 1 4 42.5~54.5 402 403
+W 0 1 43~52 118
+W 0 1 56.4~73 136 138
+W 1 1 27.5~49.5 108E 114A 114 Clinic 120
+W 1 1 64~87 140 144 146 148
+W 0 2 43~54 218 222
+W 0 2 56.4~76 236 238 242
+W 1 2 27.5~49.5 214 220
+W 1 2 64~87 240 244 246 248 250
+W 0 3 43~54 318 322A 322
+W 0 3 56.4~76 336 338 340 344
+W 1 3 27.5~49.5 314 316 320
+W 1 3 64~87 342 346A 346 348 350
+W 1 4 60~70 442
+W 1 4 71~86 444
+Wi 0 1 3~19 150
+Wi 1 1 3~19 154
+Wi 0 2 3~15 260 256
+Wi 1 2 3~19 258 254 252
+Wi 0 3 3~15 360 356
+Wi 1 3 3~19 358 354 352
+Ea 0 1 27.5~49.5 115 123
+Ea 0 1 64.5~87 143 147 149 161
+Ea 1 1 34~54 117 119 125
+Ea 1 1 60.5~74 141 145
+Ea 0 2 27.5~49.5 215 223
+Ea 0 2 64.5~87 243 247 249 251
+Ea 1 2 32~54 217 219 221 225
+Ea 1 2 56~74 241 245
+Ea 0 3 27.5~49.5 315 319 323
+Ea 0 3 64.5~87 343 347 349 351 353
+Ea 1 3 30~54 317 321 325 327
+Ea 1 3 56~74 341A 341 341B 345
+Ea 0 4 62.5~82 441 443 447 449
+Ea 1 4 56~59 447A
+Ea 1 4 62.5~72 441A 445A
+Ea 1 4 77.5~83 445
+Mi 0 1 25.5~46 122 124 128
+Mi 0 1 52~74.5 133 129 127
+Mi 1 1 21.5~31 134
+Mi 1 1 35~46 132 130
+Mi 1 1 52~79 135 137 139
+Mi 0 2 25.5~46 224 226 228
+Mi 0 2 52~74.5 233 231 229
+Mi 1 2 21.5~79 234 232 230 235 239
+Mi 0 3 25.5~46 324 326 328
+Mi 0 3 52~74.5 333 331 329
+Mi 1 3 21.5~79 334 332A 332 332R 330 335 337 339
+Mi 0 4 25.5~46 440 436 432 428
+Mi 0 4 52~74.5 427 429 433 437
+Mi 1 4 21.5~46 438 434 430
+Mi 1 4 52~79 431 435 439
+BE 0 1 81.5~97 151 153 153A
+BE 1 1 81.5~97 157 155
+BE 0 2 81.5~97 257A 257 261
+BE 1 2 81.5~97 253 255 259`;
+// [name, floors, x, y, w, h, route anchor, aliases]
+const AREAS=[['Boys’ Locker Room','1',3,3,8.5,20.8,'1:D'],['Weight Room (near D)','1',11.5,3,8.5,20.8,'1:D',['weight room']],['Swimming Pool','1',3,26.5,16,13.5,'1:F',['pool']],['Girls’ Locker Room','1',3,40.5,8.5,11,'1:G'],
+['Technology','1',1.5,56.5,12,5,'1:K'],['Admissions','1',1.5,61.5,12,8,'1:K'],['Assistant Principal','1',1.5,69.5,12,5.5,'1:K',['ap']],
+['Student Cafeteria','1',36,66,26,10,'1:Z',['cafeteria','lunchroom']],['Spirit Store','1',26.5,66,9,9,'1:Z'],['Driver Ed','1',66,91,13,6,'1:M',['199']],
+['Auditorium','12',82,8,17,23.5,'1:A'],['Memorial Garden','1234',26.5,28.5,47,20,'',['garden']],
+['Trainer','2',3,3,16,3.8,'2:D'],['Athletic Director','2',3,6.8,9.5,6.6,'2:D'],['PE Office','2',12.5,6.8,6.5,6.6,'2:D'],['Gym 1','2',3,13.4,16,9,'2:D'],['Gym 1','3',3,3,16,20,'2:D'],
+['Gym 1 Balcony','2',3,22.4,16,4.9,'2:D'],['Gym 1 Balcony','3',3,23,16,5,'2:D'],['Gym 2','23',3,28,16,16.5,'3:G'],['Gym 3','3',84,78,15,15,'3:N'],['LTAC Office','4',56,44,14,5,'4:Z']];
+const ALI=[['Writing Center','233'],['CCC','135'],['Deans Office','341A'],['Counselor','212'],['MTSS Coordinator','212'],['Clinicians','213'],['History Lab','232'],['Language Lab','330'],['Case Manager','247'],['Orchestra Room','400'],['Band Room','444'],['Dean','127'],['Security','127']];
+const L2=(l,u)=>[l,u];
+const FACTS={
+'LIBRARY':{d:'Second floor, tucked between stairs D and A, above the Main Office. Oak tables, chandeliers and WPA woodcuts by Peterpaul Ott. Over 20,000 books, printing, quiet study and online databases. Bring your ID to check out books; no food or drink. Posted hours: Mon 7:00–4:30, Tue–Fri 7:00–6:00 (check the site, hours change).',lk:[L2('Library site','https://sites.google.com/cps.edu/lane-tech-library/')]},
+'MAIN OFFICE':{d:'First floor, between stairs C and B. The records, budget and principal’s offices are here, and historic art from Lane’s first building hangs in the hall outside. Main line: (773) 534-5400.',lk:[L2('Contact','https://lanetech.org/contact/')]},
+'WRITING CENTER':{d:'Room 233. Friendly, collaborative help with writing at any skill level, with a focus on your process and revising rather than just one finished draft.',lk:[L2('Writing Center site','https://sites.google.com/cps.edu/ltwritingcenter/home')]},
+'CCC':{d:'Room 135, next to the lunchroom. The College & Career Center has info on colleges, trades, careers and scholarships, FAFSA and application help, recruiter visits and a computer area for up to 40 students. Open Mon–Fri, 8:00–4:00.',lk:[L2('CCC site','https://sites.google.com/view/lanetechccc/home')]},
+'DEANS OFFICE':{d:'Room 341A on the third floor. Other dean offices are at room 127 on floor 1 and room 348 on floor 3.',lk:[L2('Attendance','https://lanetech.org/attendance')]},
+'DEAN':{d:'Room 127 on the first floor, at the southeast corner of the garden ring next to Security.'},
+'COUNSELOR':{d:'Second floor, room 212, shared with the MTSS coordinator. Counselors help with schedules, grades, and college and career planning.',lk:[L2('Counseling','https://sites.google.com/view/lanetechccc/counseling')]},
+'CLINICIANS':{d:'Room 213 on the second floor, next to the library.'},
+'CLINIC':{d:'First-floor health room on the west side of the garden ring, near room 120.'},
+'HISTORY LAB':{d:'Room 232 on the second floor.',lk:[L2('Social Science dept.','https://www.lanetech.org/course-catalog/social-science')]},
+'LANGUAGE LAB':{d:'Room 330 on the third floor.',lk:[L2('World Languages dept.','https://www.lanetech.org/course-catalog/languages/')]},
+'ROOM 113':{d:'Historic Progressive Era art from Lane’s first building at Sedgwick and Division hangs in this room.'},
+'SPIRIT STORE':{d:'Right next to the lunchroom entrance. Lane’s online store is run through Friends of Lane.',lk:[L2('Online store','https://friends-of-lane.square.site/')]},
+'STUDENT CAFETERIA':{d:'Enter through door Z. Door 8 is the outside entrance at the back right of the building. The lunchroom has Depression-era WPA frescos on its walls.'},
+'DOOR 8':{d:'Outside entrance to the lunchroom, at the back right of the building. Routes from here walk through the lunchroom to door Z.'},
+'DOOR E':{d:'Exits from the locker rooms on the north side, on the edge between the boys’ locker room and the weight room.'},
+'AUDITORIUM':{d:'The steel fire curtain carries a 43 by 20 foot WPA mural painted in 1936 by John Edwin Walley, and the foyer has WPA frescos too. The curtain mural shows when the curtain is down.',lk:[L2('About the mural','https://livingnewdeal.org/projects/lane-tech-college-prep-auditorium-curtain-mural-chicago-il/'),L2('Drama dept.','https://lanetech.org/drama/')]},
+'BOYS’ LOCKER ROOM':{d:'First floor, near stair D. Door E, on the north side, exits from here.'},
+'WEIGHT ROOM (NEAR D)':{d:'First floor, near stair D, next to the boys’ locker room.'},
+'GYM 1':{d:'Second floor, right next to stair D. The athletic director’s office, PE office and trainer’s room are inside the gym. The balcony is reachable from inside the gym on floor 2 and from floor 3. Lane fields over 30 teams.',lk:[L2('Athletics','https://www.lanetechathletics.com/')]},
+'GYM 1 BALCONY':{d:'Reach it from inside Gym 1 on floor 2, or from floor 3 next to stair D.'},
+'GYM 2':{d:'Enter on the third floor, near stair G.',lk:[L2('PE dept.','https://lanetech.org/course-catalog/pe/')]},
+'GYM 3':{d:'Third floor, near stair N.',lk:[L2('PE dept.','https://lanetech.org/course-catalog/pe/')]},
+'SWIMMING POOL':{d:'First floor, by doors F and G. Home of the swim and water polo teams. A student-made mosaic fountain with an underwater scene sits just outside.',lk:[L2('Athletics','https://www.lanetechathletics.com/')]},
+'ATHLETIC DIRECTOR':{d:'Inside Gym 1 on the second floor. Go here for tryouts, physicals and athletic fees.',lk:[L2('Athletics','https://www.lanetechathletics.com/')]},
+'PE OFFICE':{d:'Inside Gym 1 on the second floor.',lk:[L2('PE dept.','https://lanetech.org/course-catalog/pe/')]},
+'TRAINER':{d:'The athletic trainer’s room, inside Gym 1 on the second floor.'},
+'MEMORIAL GARDEN':{d:'The inner courtyard, dedicated to Lane students who died serving their country. It has a pond with two 1940s fountain statues by Charles Umlauf and a Vietnam memorial at its west end.',lk:[L2('History','https://lanetech.org/about/history/')]},
+'LTAC OFFICE':{d:'Fourth floor, on the Z–O side. LTAC is the Lane Tech Academic Center, the 7th–8th grade program.',lk:[L2('LTAC Hub','https://sites.google.com/cps.edu/ltac-hub/home')]},
+'DRIVER ED':{d:'Room 199, a separate classroom just south of stair M.',lk:[L2('Driver Ed','https://lanetech.org/driver-ed/')]},
+'ADMISSIONS':{d:'Admissions office near door K on the first floor.',lk:[L2('Admissions','https://lanetech.org/enrollment/admissions/')]},
+'TECHNOLOGY':{d:'Technology office near door K on the first floor.',lk:[L2('Tech support','https://lanetech.org/tech-support/')]},
+'ASSISTANT PRINCIPAL':{d:'Assistant principal offices near door K on the first floor.'},
+'ORCHESTRA ROOM':{d:'Room 400, in the detached part of the 4th floor reached by stairs C or B.',lk:[L2('Music dept.','https://lanetech.org/course-catalog/music/')]},
+'BAND ROOM':{d:'Room 444 on the 4th floor, by stair J.',lk:[L2('Music dept.','https://lanetech.org/course-catalog/music/')]}};
+const ST='ABCDGHJMNOZ'.split(''),DR='EFIKLP8'.split(''),EL=['ElvN','ElvS'],HID=['CF'];
+const has=(f,id)=>EL.includes(id)||(ST.includes(id)&&(f<4||'CBZHOJM'.includes(id)))||(f==1&&(DR.includes(id)||HID.includes(id)));
+const VIS=id=>ST.includes(id)||DR.includes(id);
+const xy=(k,p)=>HL[k].h?[p,HL[k].c]:[HL[k].c,p];
+const NODE={};for(const k in HL)HL[k].n.forEach(([id,p])=>NODE[id]=NODE[id]||xy(k,p));
+const pt=id=>DISP[id]||NODE[id];
+const fn=(f,k)=>HL[k].n.filter(([id])=>has(f,id));
+const adj={},ad=(a,b,w,t,h)=>{(adj[a]=adj[a]||[]).push([b,w,t,h]);(adj[b]=adj[b]||[]).push([a,w,t,h])};
+for(let f=1;f<=4;f++)for(const k in HL){const n=fn(f,k);for(let i=0;i<n.length-1;i++)ad(f+':'+n[i][0],f+':'+n[i+1][0],n[i+1][1]-n[i][1],'w',k)}
+for(let f=1;f<4;f++)for(const id of [...ST,...EL])if(has(f,id)&&has(f+1,id)){const e=EL.includes(id);ad(f+':'+id,(f+1)+':'+id,e?20:8,e?'e':'s')}
+const lc=s=>s.toLowerCase().replace(/’/g,"'");
+function ends(f,h,p){const n=fn(f,h).filter(x=>VIS(x[0]));let lo=null,hi=null;for(const x of n){if(x[1]<=p)lo=x;if(x[1]>=p&&!hi)hi=x}return[(lo||hi)?(lo||hi)[0]:'',(hi||lo)?(hi||lo)[0]:'']}
+const RM={},RL=[],NAMEOF={},AR=[],AB={},ALK={};
+GRP.split('\n').forEach(ln=>{const t=ln.trim().split(/\s+/),[h,s,f,rg]=t,ids=t.slice(4),[a,b]=rg.split('~').map(Number),len=(b-a)/ids.length,H=HL[h],side=+s,lo=side?H.c+1.2:H.c-5.5;
+ids.forEach((id,i)=>{const p0=a+i*len,p=p0+len/2,[u,v]=ends(+f,h,p);const r={id:id.replace(/_/g,' '),f:+f,h,s:side,p,u,v,bx:H.h?p0:lo,by:H.h?lo:p0,bw:H.h?len:4.3,bh:H.h?4.3:len};RM[r.id.toUpperCase()]=r;RL.push(r)})});
+ALI.forEach(([n,id])=>{ALK[lc(n)]=id;NAMEOF[id]=NAMEOF[id]||n});
+AREAS.forEach(a=>{const o={n:a[0],f:a[1].split('').map(Number),x:a[2],y:a[3],w:a[4],h:a[5],at:a[6],al:a[7]||[]};AR.push(o);[o.n,...o.al].forEach(n=>AB[lc(n)]=AB[lc(n)]||o)});
+// restrooms: k = B boys, G girls, A boys + girls
+const RRS=[];function mkRR(f,h,s,p,k,acc){const H=HL[h],lo=s?H.c+1.2:H.c-5.5,[u,v]=ends(f,h,p);RRS.push({id:'Restroom',rr:1,k,acc:!!acc,f,h,s,p,u,v,bx:H.h?p-2.15:lo,by:H.h?lo:p-2.15,bw:4.3,bh:4.3})}
+for(let f=1;f<=3;f++){mkRR(f,'W',1,25.35,'B');mkRR(f,'Ea',0,25.35,'G');mkRR(f,'W',1,51.65,'G');mkRR(f,'Ea',0,51.65,'B')}
+mkRR(4,'W',1,51.65,'G');mkRR(4,'Ea',0,51.65,'B');
+mkRR(1,'Ea',1,58,'A',1);mkRR(1,'Ea',1,76.4,'A');mkRR(2,'Ea',1,76.4,'A');mkRR(3,'Ea',1,76.4,'A');mkRR(4,'Ea',1,74.5,'A');
+mkRR(1,'W',0,75.6,'G');mkRR(1,'W',0,80,'A');mkRR(2,'W',0,79.5,'A');mkRR(3,'W',0,79.5,'G');
+const $=id=>document.getElementById(id),kd=id=>DR.includes(id)?'door':'stair',dn=id=>id=='ElvN'?'north elevator':id=='ElvS'?'south elevator':id;
+const rrName=r=>r.k=='B'?'boys’ restroom':r.k=='G'?'girls’ restroom':(r.acc?'accessible restrooms (boys’ and girls’)':'restrooms (boys’ and girls’)');
+const SPECIAL=r=>!!NAMEOF[r.id.toUpperCase()]||['MAIN OFFICE','LIBRARY','CLINIC'].includes(r.id.toUpperCase());
+// ---------- search / suggestions ----------
+const IDX=[];(function(){const seen=new Set(),add=(l,v,s,k)=>{const q=lc(l+'|'+v);if(seen.has(q))return;seen.add(q);IDX.push({l,v,s,k:lc(k||l)})};
+add('Nearest restroom','Nearest restroom','closest to you','restroom bathroom toilet');add('Nearest boys’ restroom','Nearest boys restroom','closest to you','boys mens restroom bathroom');add('Nearest girls’ restroom','Nearest girls restroom','closest to you','girls womens restroom bathroom');
+AR.filter(a=>a.at).forEach(a=>add(a.n,a.n,'floor '+a.f.join(', '),a.n+' '+a.al.join(' ')));
+ALI.forEach(([n,id])=>add(n,n,'room '+id,n+' '+id));
+RL.forEach(r=>add(r.id,r.id,'floor '+r.f+(NAMEOF[r.id.toUpperCase()]?' · '+NAMEOF[r.id.toUpperCase()]:'')));
+for(let f=1;f<=4;f++)Object.keys(NODE).filter(id=>has(f,id)&&!EL.includes(id)&&!HID.includes(id)).forEach(id=>{const l=`Floor ${f} · ${kd(id)=='door'?'Door':'Stair'} ${id}`;add(l,l,id=='8'?'lunchroom entrance':id=='E'?'locker room exit':'',`${f} ${id} floor ${f} ${kd(id)} ${id}`)})})();
+function sugg(q){q=lc(q.trim());if(!q)return[];const out=[];for(const it of IDX){const k=it.k;const s=k.startsWith(q)?0:k.split(/[\s·]+/).some(w=>w.startsWith(q))?1:k.includes(q)?2:9;if(s<9)out.push([s,it])}
+return out.sort((a,b)=>a[0]-b[0]||a[1].l.length-b[1].l.length).slice(0,6).map(x=>x[1])}
+function attach(inp,onpick){const ul=$('sg-'+inp.id);let sel=-1,cur=[];
+const hide=()=>{ul.hidden=true;sel=-1};
+const show=()=>{cur=sugg(inp.value);if(!cur.length||document.activeElement!==inp){hide();return}
+ul.innerHTML=cur.map((s,i)=>`<li data-i="${i}">${s.l}<small>${s.s||''}</small></li>`).join('');ul.hidden=false;sel=-1};
+inp.addEventListener('input',show);inp.addEventListener('blur',()=>setTimeout(hide,150));
+inp.addEventListener('keydown',e=>{if(ul.hidden)return;const li=ul.querySelectorAll('li');
+if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();sel=(sel+(e.key=='ArrowDown'?1:-1)+li.length)%li.length;li.forEach((x,i)=>x.classList.toggle('on',i==sel))}
+else if(e.key=='Enter'&&sel>=0){e.preventDefault();e.stopImmediatePropagation();inp.value=cur[sel].v;hide();onpick&&onpick()}
+else if(e.key=='Escape')hide()},true);
+ul.addEventListener('pointerdown',e=>{const li=e.target.closest('li');if(!li)return;e.preventDefault();inp.value=cur[+li.dataset.i].v;hide();onpick&&onpick()})}
+// ---------- locating ----------
+function loc(q){const raw=q.trim();if(!raw)return null;const k=lc(raw);
+if(/(rest ?room|bath ?room|toilet|lavatory)/.test(k)){const g=/(girl|women|woman|female|ladies)/.test(k)?'G':/(boy|men|man|male|gents)/.test(k)?'B':'';return{rr:1,g}}
+const a=AB[k];if(a)return a.at?{k:a.at,name:a.n}:{err:`${a.n} can’t be a route end yet, but you can see it on Explore.`};
+const rm=RM[(ALK[k]||raw).toUpperCase().replace(/\s+/g,' ')];if(rm)return{room:rm};
+const s=k.replace(/first|1st/g,'1').replace(/second|2nd/g,'2').replace(/third|3rd/g,'3').replace(/fourth|4th/g,'4').replace(/floor|door|stairwell|stairs|stair/g,' ').replace(/[^a-z0-9]+/g,' ').trim().split(' ');
+const f=+(s.find(x=>/^[1-4]$/.test(x))||1),l=(s.find(x=>/^[a-z8]$/.test(x))||'').toUpperCase();
+if(!l)return null;if(!has(f,l)||HID.includes(l))return{err:`There’s no ${kd(l)} ${l} on floor ${f}.`};
+return{k:f+':'+l,name:l=='8'?'Door 8':l=='E'?'Door E':''}}
+function near(r){let lo=null,hi=null;for(const x of fn(r.f,r.h)){if(x[1]<=r.p)lo=x;if(x[1]>=r.p&&!hi)hi=x}return[lo,hi].filter(Boolean).map(x=>[r.f+':'+x[0],Math.abs(x[1]-r.p)])}
+function route(src,dst,mode){const D={},pv={},q=new Set();src.forEach(([k,c])=>{D[k]=c;q.add(k)});
+while(q.size){let u=null;for(const x of q)if(u===null||D[x]<D[u])u=x;q.delete(u);
+for(const[v,w,t]of adj[u]||[]){if((t=='e'&&mode=='st')||(t=='s'&&mode=='el'))continue;const nd=D[u]+w;if(D[v]===undefined||nd<D[v]){D[v]=nd;pv[v]=u;q.add(v)}}}
+let b=null;dst.forEach(([k,c])=>{if(D[k]!==undefined&&(!b||D[k]+c<b.c))b={k,c:D[k]+c}});
+if(!b)return null;const p=[b.k];while(pv[p[0]])p.unshift(pv[p[0]]);return{p,c:b.c}}
+const nm=id=>id=='ElvN'?'the north elevator':id=='ElvS'?'the south elevator':HID.includes(id)?'the lunchroom':DR.includes(id)?`door <b>${id}</b>`:`<b>${id}</b>`;
+const hp=r=>{const[x,y]=xy(r.h,r.p);return{f:r.f,x,y,pin:{x:r.bx+r.bw/2,y:r.by+r.bh/2}}};
+const turnTxt=(hd,nd)=>{const cr=hd[0]*nd[1]-hd[1]*nd[0],dt=hd[0]*nd[0]+hd[1]*nd[1];return dt>0?'keep going straight':dt<0?'turn around':cr>0?'turn right':'turn left'};
+const walkTxt=h=>h=='Ex'?'walk through the locker room':h=='Cv'||h=='Ch'?'walk through the lunchroom':`walk the <b>${HN[h]}</b> hallway`;
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+function enter(r,from){const sg=Math.sign(r.p-from)||1,e=HL[r.h].h?[sg,0]:[0,sg],sv=HL[r.h].h?[0,r.s?1:-1]:[r.s?1:-1,0],lf=[e[1],-e[0]];
+return{e,far:sg>0?r.v:r.u,side:lf[0]*sv[0]+lf[1]*sv[1]>0?'left':'right'}}
+const rtxt=(r,en)=>r.rr?(r.u==r.v?`The nearest ${rrName(r)} is by <b>${dn(r.u)}</b>, on your ${en.side}.`:`The nearest ${rrName(r)} is between <b>${dn(r.u)}</b> and <b>${dn(r.v)}</b>, on your ${en.side}.`):`${/^\d/.test(r.id)?'Room ':''}<b>${r.id}</b> is between <b>${dn(r.u)}</b> and <b>${dn(r.v)}</b>, on your ${en.side}.`;
+// ---------- glyphs (monochrome) ----------
+function person(k,x,y,s){let h=`<circle cx="${x}" cy="${y-1.1*s}" r="${.4*s}"/>`;
+if(k=='B')h+=`<rect x="${x-.45*s}" y="${y-.55*s}" width="${.9*s}" height="${.9*s}" rx="${.2*s}"/><rect x="${x-.4*s}" y="${y+.3*s}" width="${.3*s}" height="${.85*s}"/><rect x="${x+.1*s}" y="${y+.3*s}" width="${.3*s}" height="${.85*s}"/>`;
+else h+=`<path d="M${x} ${y-.6*s}L${x-.75*s} ${y+.55*s}H${x+.75*s}Z"/><rect x="${x-.32*s}" y="${y+.5*s}" width="${.24*s}" height="${.65*s}"/><rect x="${x+.08*s}" y="${y+.5*s}" width="${.24*s}" height="${.65*s}"/>`;
+return`<g fill="var(--ink)">${h}</g>`}
+const rrG=(k,cx,cy)=>k=='A'?person('G',cx-1,cy+.1,.8)+person('B',cx+1,cy+.1,.8)+`<line x1="${cx}" y1="${cy-1.2}" x2="${cx}" y2="${cy+1.4}" stroke="var(--ink)" stroke-width=".18"/>`:person(k,cx,cy+.1,1);
+const elevG=(x,y,d='')=>`<g ${d}><rect class="el" x="${x-1.3}" y="${y-1.7}" width="2.6" height="3.4" rx=".5"/><path fill="var(--ink)" d="M${x} ${y-1.35}L${x-.75} ${y-.2}H${x+.75}ZM${x} ${y+1.35}L${x-.75} ${y+.2}H${x+.75}Z"/></g>`;
+const stairG=(x,y,l,d='')=>`<g ${d}><circle class="st" cx="${x}" cy="${y}" r="1.6"/><text class="nl" x="${x}" y="${y+.65}">${l}</text></g>`;
+const doorG=(x,y,l,d='')=>`<g ${d}><rect class="dr" x="${x-1.2}" y="${y-1.2}" width="2.4" height="2.4" rx=".4"/><text class="dl" x="${x}" y="${y+.6}">${l}</text></g>`;
+function legend(){return`<svg class="lg" viewBox="0 0 100 7" aria-hidden="true">${stairG(3,3.5,'C')}<text x="5.5" y="4.2">Stairs</text>${doorG(17,3.5,'P')}<text x="19.5" y="4.2">Door</text>${elevG(29,3.5)}<text x="31.5" y="4.2">Elevator</text>
+<rect class="rm" x="45" y="1" width="4.3" height="4.3"/>${rrG('B',47.15,3.15)}<text x="50.5" y="4.2">Boys</text><rect class="rm" x="59" y="1" width="4.3" height="4.3"/>${rrG('G',61.15,3.15)}<text x="64.5" y="4.2">Girls</text><rect class="rm" x="73" y="1" width="4.3" height="4.3"/>${rrG('A',75.15,3.15)}<text x="78.5" y="4.2">Both</text><rect class="rm sp" x="90" y="1.3" width="3.6" height="3.6"/><text x="94.3" y="4.2">Info</text></svg>`}
+// ---------- drawing ----------
+const pinS=(x,y)=>`<g transform="translate(${x} ${y})"><circle class="pn" r="1.7"/><circle r=".7" fill="#fff"/></g>`;
+const pinE=(x,y)=>`<g transform="translate(${x} ${y})"><path class="pn" d="M0 0C-1-1.4-2.4-2.7-2.4-4.4a2.4 2.4 0 1 1 4.8 0C2.4-2.7 1-1.4 0 0z"/><circle cy="-4.4" r=".9" fill="#124218"/></g>`;
+function lay(name,W,H,max){const inline=H<6.5;for(let fs=max;fs>=1.3;fs-=.1){const cpl=Math.floor((W-1)/(fs*.5));let ls=[],cur='';
+for(const w of name.split(' ')){const t=cur?cur+' '+w:w;if(t.length<=cpl||!cur)cur=t;else{ls.push(cur);cur=w}}ls.push(cur);
+if(ls.some(l=>l.length>cpl))continue;if(ls.length*fs*1.2<=H-.6)return{fs,ls}}
+return{fs:1.3,ls:[name]}}
+function areaSvg(a){const tall=a.h>a.w*1.8,W=tall?a.h:a.w,H=tall?a.w:a.h,cx=a.x+a.w/2,cy=a.y+a.h/2,gd=!a.at,L=lay(a.n,W,H,gd?3:2.6),tot=L.ls.length*L.fs*1.2;
+const t=L.ls.map((l,i)=>`<text class="al" x="0" y="${-tot/2+(i+.85)*L.fs*1.2}" style="font-size:${L.fs}px">${l}</text>`).join('');
+return`<g data-k="A:${a.n}"><rect class="ar${gd?' gd':''}" x="${a.x}" y="${a.y}" width="${a.w}" height="${a.h}" rx=".6"/><g transform="translate(${cx} ${cy})${tall?' rotate(-90)':''}">${t}</g></g>`}
+function roomSvg(r,hi){const hz=HL[r.h].h,t=r.id,w=t.length*.58,L=hz?r.bw:r.bh,T=hz?r.bh:r.bw;let fs,rot=false;
+if(hz)fs=Math.min(1.9,(L-.4)/w);else if(t.length<=4)fs=Math.min(1.9,(T-.4)/w,(L-.2)/1.25);else{rot=true;fs=Math.min(1.9,(L-.4)/w,(T-.4)/1.25)}
+fs=Math.max(1,fs);const cx=r.bx+r.bw/2,cy=r.by+r.bh/2;
+return`<g data-k="R:${r.id}"><rect class="rm${SPECIAL(r)?' sp':''}" x="${r.bx}" y="${r.by}" width="${r.bw}" height="${r.bh}"/><text class="rl${hi?' b':''}" x="${cx}" y="${cy+fs*.35}" style="font-size:${fs}px"${rot?` transform="rotate(-90 ${cx} ${cy})"`:''}>${t}</text></g>`}
+function paint(svg,f,o={}){let h='';
+for(const a of AR)if(a.f.includes(f))h+=areaSvg(a);
+for(const k in HL){if(HL[k].hide)continue;const n=fn(f,k);for(let i=0;i<n.length-1;i++){const a=xy(k,n[i][1]),b=xy(k,n[i+1][1]);h+=`<line class="hl" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`}}
+for(const r of RL)if(r.f==f)h+=roomSvg(r,o.hi&&o.hi.includes(r));
+RRS.forEach((r,i)=>{if(r.f!=f)return;h+=`<g data-k="T:${i}"><rect class="rm" x="${r.bx}" y="${r.by}" width="${r.bw}" height="${r.bh}"/>${rrG(r.k,r.bx+r.bw/2,r.by+r.bh/2)}</g>`});
+if(o.leg){const p=o.leg.pts,L=[];for(let i=0;i<p.length-1;i++)L.push(`x1="${p[i].x}" y1="${p[i].y}" x2="${p[i+1].x}" y2="${p[i+1].y}"`);
+h+=L.map(l=>`<line class="rc" ${l}/>`).join('')+L.map(l=>`<line class="ry" ${l}/>`).join('');
+for(let i=0;i<p.length-1;i++){const dx=p[i+1].x-p[i].x,dy=p[i+1].y-p[i].y,d=Math.hypot(dx,dy);if(d>5)h+=`<path d="M-.9 -.8L.7 0L-.9 .8Z" fill="#124218" transform="translate(${p[i].x+dx/2} ${p[i].y+dy/2}) rotate(${Math.atan2(dy,dx)*180/Math.PI})"/>`}}
+for(const id in NODE)if(has(f,id)&&!HID.includes(id)){const[x,y]=pt(id),d=`data-k="N:${id}"`;
+h+=`<circle class="hit" ${d} cx="${x}" cy="${y}" r="2.8"/>`+(EL.includes(id)?elevG(x,y,d):DR.includes(id)?doorG(x,y,id,d):stairG(x,y,id,d))}
+if(o.a)h+=pinS((o.a.pin||o.a).x,(o.a.pin||o.a).y);if(o.b)h+=pinE((o.b.pin||o.b).x,(o.b.pin||o.b).y);if(o.sel)h+=pinE(o.sel.x,o.sel.y);
+if(o.to){const q=o.leg.pts,l=q[q.length-1],m=q[q.length-2]||l,vx=Math.abs(l.x-m.x)<.01,sx=l.x>=m.x?1:-1;
+h+=vx?`<text class="to" x="${l.x+3}" y="${l.y+.8}" style="text-anchor:start">${o.to}</text>`:`<text class="to" x="${l.x+3.2*sx}" y="${l.y+.8}" style="text-anchor:${sx>0?'start':'end'}">${o.to}</text>`}
+svg.innerHTML=h}
+function fit(vb,box,b){const ar=box.clientWidth/Math.max(1,box.clientHeight)||1,pw=Math.max(b.x2-b.x1+16,50),ph=Math.max(b.y2-b.y1+16,40),w=Math.max(pw,ph*ar);
+vb.w=w;vb.h=w/ar;vb.x=(b.x1+b.x2)/2-w/2;vb.y=(b.y1+b.y2)/2-vb.h/2;vb.ap&&vb.ap()}
+function pz(box,svg,vb,tap,home){const P=new Map();let d0=0,m0=null,lt=null;
+const ap=vb.ap=()=>svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+const zoom=(k,cx,cy)=>{const nw=Math.min(130,Math.max(12,vb.w*k)),r=nw/vb.w;vb.x=cx-(cx-vb.x)*r;vb.y=cy-(cy-vb.y)*r;vb.w=nw;vb.h*=r;ap()};
+const ptr=e=>{const b=svg.getBoundingClientRect();return[vb.x+(e.clientX-b.left)/b.width*vb.w,vb.y+(e.clientY-b.top)/b.height*vb.h]};
+box.onpointerdown=e=>{if(e.target.closest('.nopz'))return;box.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);d0=0;m0=[e.clientX,e.clientY]};
+box.onpointermove=e=>{if(!P.has(e.pointerId))return;const o=P.get(e.pointerId),b=svg.getBoundingClientRect();
+if(P.size==1){vb.x-=(e.clientX-o[0])/b.width*vb.w;vb.y-=(e.clientY-o[1])/b.height*vb.h;P.set(e.pointerId,[e.clientX,e.clientY]);ap()}
+else{P.set(e.pointerId,[e.clientX,e.clientY]);const[a,c]=[...P.values()],d=Math.hypot(a[0]-c[0],a[1]-c[1]);if(d0){const m=ptr({clientX:(a[0]+c[0])/2,clientY:(a[1]+c[1])/2});zoom(d0/d,m[0],m[1])}d0=d}};
+box.onpointerup=e=>{if(P.size==1&&m0&&Math.hypot(e.clientX-m0[0],e.clientY-m0[1])<8){const n=Date.now();
+if(lt&&n-lt.t<320&&Math.hypot(e.clientX-lt.x,e.clientY-lt.y)<30){const m=ptr(e);zoom(.5,m[0],m[1]);lt=null}
+else{lt={t:n,x:e.clientX,y:e.clientY};if(tap){const el=document.elementFromPoint(e.clientX,e.clientY),g=el&&el.closest('[data-k]');tap(g?g.dataset.k:null)}}}
+P.delete(e.pointerId);d0=0};
+box.onpointercancel=e=>{P.delete(e.pointerId);d0=0};
+box.onwheel=e=>{e.preventDefault();const m=ptr(e);zoom(e.deltaY>0?1.15:1/1.15,m[0],m[1])};
+box.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{const z=+b.dataset.z;if(z==0)home();else zoom(z>0?1/1.4:1.4,vb.x+vb.w/2,vb.y+vb.h/2)});
+ap()}
+const FULL={x1:-2,y1:2,x2:102,y2:98};
+// ---------- saved places ----------
+const SK='ltm_saved',sv=()=>{try{return JSON.parse(localStorage.getItem(SK))||[]}catch(e){return[]}},ss=a=>{try{localStorage.setItem(SK,JSON.stringify(a))}catch(e){}};
+// ---------- directions ----------
+let RT=null,LG=[],MODE='st',AF='a',DIR={vb:{x:0,y:0,w:100,h:100}};
+function qc(){const items=[...sv().map(s=>['★ '+s.t,s.v]),['Main Office','Main Office'],['Cafeteria','Cafeteria'],['Library','Library'],['Gym 1','Gym 1'],['Boys’ restroom','Nearest boys restroom'],['Girls’ restroom','Nearest girls restroom']].slice(0,10);
+$('qc').innerHTML=items.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join('');$('qc')._it=items}
+$('qc').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const v=$('qc')._it[+b.dataset.i][1];const t=$(AF=='b'&&$('a').value?'b':AF);t.value=v;AF=t.id=='a'?'b':'a';if($('a').value&&$('b').value)go()};
+$('md').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;MODE=b.dataset.m;$('md').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));if($('a').value&&$('b').value)go()};
+$('sw').onclick=()=>{const t=$('a').value;$('a').value=$('b').value;$('b').value=t;if($('a').value&&$('b').value)go()};
+['a','b'].forEach(i=>{$(i).addEventListener('focus',()=>AF=i);attach($(i),()=>{AF=i=='a'?'b':'a';if($('a').value&&$('b').value)go();else $(AF).focus()})});
+function go(){const A=$('a').value,B=$('b').value,er=$('err'),out=$('out');let a=loc(A),b=loc(B);er.hidden=true;out.hidden=true;
+const bad=a&&a.err||b&&b.err||(a&&a.rr?'Pick a starting point first, then choose a restroom as your destination.':!a?`I don’t recognize “${A}”. Try a room like 310, a stair or door like 1 P, or a place like Library.`:!b?`I don’t recognize “${B}”. Try a room like 310, a stair or door like 1 P, or a place like Library.`:'');
+if(bad){er.hidden=false;er.textContent=bad;return}
+const src=a.room?near(a.room):[[a.k,0]];let rt=null;
+if(b.rr){for(const r of RRS){if(b.g&&r.k!=b.g&&r.k!='A')continue;const x=route(src,near(r),MODE);if(x&&(!rt||x.c<rt.c)){rt=x;rt.r=r}}if(rt)b={room:rt.r}}
+const st=[],pts=[];let P=[],hd=null,rl=0;const push=t=>st.push({t,leg:rl});
+const aNm=a.room?`${/^\d/.test(a.room.id)?'room ':''}<b>${a.room.id}</b>`:'';
+if(a.room&&b.room&&a.room.f==b.room.f&&a.room.h==b.room.h){const x=a.room,y=b.room,en=enter(y,x.p);
+push(`Start at ${aNm}.`);push(`Walk the <b>${HN[x.h]}</b> hallway toward <b>${dn(en.far)}</b>.`);push(rtxt(y,en));pts.push(hp(x),hp(y))}
+else{rt=rt||route(src,b.room?near(b.room):[[b.k,0]],MODE);
+if(!rt){er.hidden=false;er.textContent=MODE=='el'?'No elevator-only route found.':'No route found. Try “Stairs or elevator”.';return}
+P=rt.p;const sf=P[0].split(':');
+push(a.room?`Start at ${aNm} (between <b>${dn(a.room.u)}</b> and <b>${dn(a.room.v)}</b>).`:`Start at ${a.name?`<b>${a.name}</b>`:nm(sf[1])} on floor ${sf[0]}.`);
+if(a.room)pts.push(hp(a.room));P.forEach(k=>{const[f,id]=k.split(':'),q=pt(id);pts.push({f:+f,x:q[0],y:q[1]})});if(b.room)pts.push(hp(b.room));
+if(!a.room){pts[0].pin=null}
+const hall=(x,y)=>adj[x].find(e=>e[0]==y&&e[2]=='w')[3],dir=(p,q)=>{const u=NODE[p.split(':')[1]],v=NODE[q.split(':')[1]];return[Math.sign(v[0]-u[0]),Math.sign(v[1]-u[1])]};
+if(a.room){const id=P[0].split(':')[1],pos=HL[a.room.h].n.find(n=>n[0]==id)[1],sg=Math.sign(pos-a.room.p)||1;hd=HL[a.room.h].h?[sg,0]:[0,sg];push(`Walk the <b>${HN[a.room.h]}</b> hallway toward ${nm(id)}.`)}
+let i=0;while(i<P.length-1){const[f1,x]=P[i].split(':'),[f2,y]=P[i+1].split(':');
+if(f1!=f2){const t=`Take ${EL.includes(x)?nm(x):'stair <b>'+x+'</b>'} ${+f2>+f1?'up':'down'} to floor`,l=st.at(-1);if(l.t.startsWith(t))l.t=t+' '+f2+'.';else push(t+' '+f2+'.');rl++;hd=null;i++;continue}
+const hk=hall(P[i],P[i+1]),key=HN[hk];let j=i+1;while(j<P.length-1&&P[j+1].split(':')[0]==f1&&HN[hall(P[j],P[j+1])]==key)j++;
+const z=P[j].split(':')[1],nd0=dir(P[i],P[i+1]),nd1=dir(P[j-1],P[j]);
+const th=P.slice(i+1,j).map(k=>k.split(':')[1]).filter(id=>VIS(id)&&!HID.includes(id));
+let t=hd?`At ${nm(x)}, ${turnTxt(hd,nd0)}, then ${walkTxt(hk)} to ${nm(z)}`:`${cap(walkTxt(hk))} toward ${nm(z)}`;
+if(th.length)t+=` (you’ll pass ${th.join(', ')})`;push(t+'.');hd=nd1;i=j}
+const T=P.at(-1).split(':')[1];
+if(b.room){const r=b.room,tp=HL[r.h].n.find(n=>n[0]==T)[1],en=enter(r,tp);
+push((hd?`At ${nm(T)}, ${turnTxt(hd,en.e)}, then head toward <b>${dn(en.far)}</b>. `:`From ${nm(T)}, head toward <b>${dn(en.far)}</b>. `)+rtxt(r,en))}
+else push(b.name?`You’re there! <b>${b.name}</b> is right by ${nm(T)}.`:`You’ve arrived at ${EL.includes(T)?'':kd(T)+' '}${EL.includes(T)?nm(T):'<b>'+T+'</b>'}.`)}
+const raw=[];pts.forEach(p=>{const g=raw.at(-1);if(g&&g.f==p.f)g.pts.push(p);else raw.push({f:p.f,pts:[p]})});
+const kept=raw.map((g,i)=>i).filter(i=>raw[i].pts.length>1||i==0||i==raw.length-1);LG=kept.map(i=>raw[i]);
+const mp=r=>Math.max(0,kept.filter(k=>k<=r).length-1);
+RT={hi:[a.room,b.room].filter(Boolean)};
+$('st').innerHTML=st.map(s=>`<li data-leg="${mp(s.leg)}"><span class="ft">F${LG[mp(s.leg)].f}</span>${s.t}</li>`).join('');
+try{history.replaceState(null,'','#directions?a='+encodeURIComponent(A)+'&b='+encodeURIComponent(B)+'&m='+MODE)}catch(e){}
+$('cpn').textContent='';out.hidden=false;if(!DIR.pz){DIR.pz=1;pz($('dmw'),$('dmap'),DIR.vb,null,()=>showLeg(DIR.i||0))}showLeg(0);out.scrollIntoView({behavior:'smooth',block:'start'})}
+function showLeg(i){DIR.i=i;const g=LG[i],n=LG[i+1],p=g.pts;
+paint($('dmap'),g.f,{leg:g,hi:RT.hi,a:i==0?p[0]:null,b:i==LG.length-1?p.at(-1):null,to:n?`${n.f>g.f?'Up':'Down'} to floor ${n.f}`:'',tp:p.at(-1)});
+$('legs').innerHTML=LG.length>1?LG.map((l,j)=>`<button class="${j==i?'on':''}" data-i="${j}">${j+1}. Floor ${l.f}</button>`).join(''):`<button class="on">Floor ${g.f}</button>`;
+const xs=p.map(q=>q.x),ys=p.map(q=>q.y);fit(DIR.vb,$('dmw'),{x1:Math.min(...xs),x2:Math.max(...xs),y1:Math.min(...ys)-6,y2:Math.max(...ys)})}
+$('legs').onclick=e=>{const b=e.target.closest('[data-i]');if(b)showLeg(+b.dataset.i)};
+$('st').onclick=e=>{const l=e.target.closest('li');if(l)showLeg(+l.dataset.leg)};
+$('cp').onclick=()=>{let ok=false;try{navigator.clipboard.writeText(location.href).then(()=>$('cpn').textContent='Link copied');ok=true}catch(e){}if(!ok)$('cpn').textContent='Copy the address from your browser bar.'};
+$('go').onclick=go;document.querySelectorAll('#dir input[type=text]').forEach(i=>i.addEventListener('keydown',e=>{if(e.key=='Enter')go()}));
+// ---------- explore ----------
+const EX={f:1,sel:null,vb:{x:0,y:0,w:100,h:100}};
+function ent(key){const t=key[0],id=key.slice(2);
+if(t=='R'){const r=RM[id.toUpperCase()];if(!r)return null;const isR=/^\d/.test(r.id),n=NAMEOF[r.id.toUpperCase()]||'';return{f:r.f,x:r.bx+r.bw/2,y:r.by,title:isR?'Room '+r.id:r.id,name:n,sub:`Floor ${r.f} · between ${dn(r.u)} and ${dn(r.v)}`,val:n||r.id}}
+if(t=='A'){const a=AR.find(o=>o.n==id&&o.f.includes(EX.f))||AR.find(o=>o.n==id);return{f:a.f.includes(EX.f)?EX.f:a.f[0],x:a.x+a.w/2,y:a.y+a.h/2,title:a.n,name:'',sub:a.at?`Floor ${a.f.join(', ')} · by ${kd(a.at.split(':')[1])} ${a.at.split(':')[1]}`:`Floor ${a.f.join(', ')}`,val:a.at?a.n:''}}
+if(t=='T'){const r=RRS[+id];return{f:r.f,x:r.bx+r.bw/2,y:r.by,title:r.k=='B'?'Boys’ restroom':r.k=='G'?'Girls’ restroom':r.acc?'Accessible restrooms':'Boys’ and girls’ restrooms',name:'',sub:`Floor ${r.f} · ${r.u==r.v?'by '+dn(r.u):'between '+dn(r.u)+' and '+dn(r.v)}`,val:'',d:'Position is approximate, taken from the school map.'+(r.acc?' Wheelchair accessible.':'')}}
+if(t=='N'){const fs=[1,2,3,4].filter(f=>has(f,id)),f=fs.includes(EX.f)?EX.f:fs[0],el=EL.includes(id),q=pt(id);return{f,x:q[0],y:q[1],title:el?(id=='ElvN'?'North elevator':'South elevator'):`${kd(id)=='door'?'Door':'Stair'} ${id}`,name:'',sub:`${el?'Elevator':kd(id)=='door'?'Outside door':'Stairs'} · floor${fs.length>1?'s':''} ${fs.join(', ')}`,val:el?'':`Floor ${f} · ${kd(id)=='door'?'Door':'Stair'} ${id}`}}}
+function exDraw(){const e=EX.sel&&ent(EX.sel);if(e&&e.f!=EX.f&&EX.sel[0]!='A')EX.f=e.f;
+paint($('emap'),EX.f,{sel:e&&e.f==EX.f?e:null,hi:EX.sel&&EX.sel[0]=='R'&&RM[EX.sel.slice(2).toUpperCase()]?[RM[EX.sel.slice(2).toUpperCase()]]:null});
+$('ech').innerHTML=[1,2,3,4].map(i=>`<button class="${i==EX.f?'on':''}" data-f="${i}">Floor ${i}</button>`).join('');
+const c=$('ecard');if(!e){c.hidden=true;return}
+const F=FACTS[(e.name||'').toUpperCase()]||FACTS[e.title.toUpperCase()]||{},sd=sv().some(s=>s.v==e.val);
+c.innerHTML=`<div class="it">${e.title}${e.name?' · '+e.name:''}</div><div class="note">${e.sub}</div><p>${F.d||e.d||'More about this place is coming soon.'}</p>${F.lk?`<p>${F.lk.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</p>`:''}${e.val?`<div class="row"><button data-act="b">Directions to here</button><button class="alt" data-act="a">From here</button><button class="alt" data-act="s">${sd?'★ Saved':'☆ Save'}</button></div>`:''}`;c.hidden=false}
+$('ech').onclick=e=>{const b=e.target.closest('[data-f]');if(b){EX.f=+b.dataset.f;EX.sel=EX.sel&&EX.sel[0]=='A'?EX.sel:null;exDraw()}};
+$('ecard').onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;const en=ent(EX.sel),v=en.val;
+if(b.dataset.act=='s'){let a=sv();if(a.some(s=>s.v==v))a=a.filter(s=>s.v!=v);else a.push({t:en.name||en.title,v});ss(a);exDraw();return}
+$(b.dataset.act).value=v;location.hash='directions';AF=b.dataset.act=='a'?'b':'a';if($('a').value&&$('b').value)go();else $(AF).focus()};
+function exFocus(){const L=loc($('es').value);if(!L||L.err||L.rr)return;const key=L.room?'R:'+L.room.id:L.name&&AB[lc(L.name)]?'A:'+AB[lc(L.name)].n:'N:'+L.k.split(':')[1];
+if(L.room)EX.f=L.room.f;else if(L.k)EX.f=+L.k[0];EX.sel=key;const e=ent(key);fit(EX.vb,$('emw'),{x1:e.x-18,x2:e.x+18,y1:e.y-14,y2:e.y+14});exDraw()}
+attach($('es'),exFocus);$('es').addEventListener('keydown',e=>{if(e.key=='Enter')exFocus()});
+// ---------- navigation ----------
+$('wm').innerHTML=Object.keys(HL).filter(k=>!HL[k].hide).flatMap(k=>{const n=fn(1,k);return n.slice(0,-1).map((_,i)=>{const a=xy(k,n[i][1]),b=xy(k,n[i+1][1]);return`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#f0b323" stroke-width="1.2" stroke-linecap="round"/>`})}).join('');
+document.querySelectorAll('.lgd').forEach(d=>d.innerHTML=legend());
+let BOOT=false;
+function nav(){const raw=location.hash.slice(1),[h,qs]=raw.split('?'),v=h=='directions'?'dir':h=='explore'?'exp':'home';['home','dir','exp'].forEach(x=>$(x).hidden=x!=v);
+if(v=='exp'&&!EX.init){EX.init=1;pz($('emw'),$('emap'),EX.vb,k=>{EX.sel=k;exDraw()},()=>{fit(EX.vb,$('emw'),FULL)});fit(EX.vb,$('emw'),FULL);exDraw()}
+if(v=='dir'){qc();if(qs&&!BOOT){BOOT=true;const q=new URLSearchParams(qs);$('a').value=q.get('a')||'';$('b').value=q.get('b')||'';MODE=['st','any','el'].includes(q.get('m'))?q.get('m'):'st';$('md').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.m==MODE));if($('a').value&&$('b').value)go()}
+else if(!$('out').hidden&&LG.length)showLeg(DIR.i||0)}
+window.scrollTo(0,0)}
+window.onhashchange=nav;nav();
+</script></body></html>
